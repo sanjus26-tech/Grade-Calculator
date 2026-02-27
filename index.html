@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+
+        background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwgNWYIlv3l5ZsLEhFwpDUnPWZtVSIquURAg&s") no-repeat center center fixed;
+        background-size: cover;
+        color: white; 
+        text-shadow: 1px 1px 3px black; 
+    }
+    h2 {
+        text-align: center;
+        color: #00f;
+    }
+
+    input[type="number"] {
+        padding: 10px;
+        width: 200px;
+        border-radius: 5px;
+        border: none;
+        font-size: 16px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background-color: brown;
+        transform: scale(1.1);
+       
+    }
+
+    #result {
+        margin-top: 20px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    /* Optional grade colors */
+    .grade-A { color: green; }
+    .grade-B { color: #00f; }
+    .grade-C { color: orange; }
+    .grade-Fail { color: red; }
+</style>
+</head>
+<body>
+<h2>Grade Calculator</h2>
+<input type="number" id="marks" placeholder="Enter your marks"><br>
+<button onclick="calculate()">Check Grade</button>
+<h3 id="result"></h3>
+
+<script>
+    function calculate() {
+        let marks = Number(document.getElementById("marks").value); // convert to number
+        let grade;
+        let gradeClass;
+
+        if (marks >= 90) {
+            grade = "A"; gradeClass = "grade-A";
+        } else if (marks >= 75) {
+            grade = "B"; gradeClass = "grade-B";
+        } else if (marks >= 50) {
+            grade = "C"; gradeClass = "grade-C";
+        } else {
+            grade = "Fail"; gradeClass = "grade-Fail";
+        }
+
+        const resultEl = document.getElementById("result");
+        resultEl.innerHTML = "Grade: " + grade;
+        resultEl.className = gradeClass;
+    }
+</script>
+</body>
+</html>
